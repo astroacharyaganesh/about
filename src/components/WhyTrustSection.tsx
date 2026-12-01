@@ -2,7 +2,11 @@ import React from 'react';
 import { Shield, UserCheck, BookOpenCheck, Clock } from 'lucide-react';
 import { ABOUT_DATA } from '../data/aboutData';
 
-export const WhyTrustSection: React.FC = () => {
+interface WhyTrustSectionProps {
+  onViewAstrologers?: () => void;
+}
+
+export const WhyTrustSection: React.FC<WhyTrustSectionProps> = ({ onViewAstrologers }) => {
   const { whyTrust } = ABOUT_DATA;
 
   const icons = [
@@ -55,19 +59,24 @@ export const WhyTrustSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Anti-fear guarantee callout banner */}
+        {/* Anti-fear guarantee & Panel link callout banner */}
         <div className="mt-12 bg-[#F3ECE0] border border-[#E3D5BE] p-6 sm:p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">
             <h4 className="font-serif-vedic text-xl font-bold text-slate-900">
-              The Anti-Exploitation Guarantee
+              100% Transparent Consultation & Accessible Panel Options
             </h4>
             <p className="text-xs sm:text-sm text-slate-700 max-w-2xl font-sans-clean">
-              Acharya Ganesh never sells generic gemstone rings or demands exorbitant rituals based on manufactured fear. Consultations are focused on empowering your decision-making.
+              Acharya Ganesh never sells generic gemstone rings or uses fear tactics. Alongside Hanish Sir, his personally trained panel of certified astrologers offers the exact same D1 & D10 reading standard starting at ₹750 + GST.
             </p>
           </div>
-          <div className="shrink-0 text-xs font-semibold text-amber-950 bg-white/80 border border-[#D8C7AF] px-4 py-2.5 rounded-md">
-            100% Transparent Consultation
-          </div>
+          {onViewAstrologers && (
+            <button
+              onClick={onViewAstrologers}
+              className="shrink-0 text-xs font-semibold uppercase tracking-wider text-white bg-[#16263B] hover:bg-amber-800 px-5 py-3 rounded-md transition-colors whitespace-nowrap cursor-pointer"
+            >
+              Meet Our Astrologer Team
+            </button>
+          )}
         </div>
 
       </div>

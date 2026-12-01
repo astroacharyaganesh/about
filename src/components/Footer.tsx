@@ -2,7 +2,11 @@ import React from 'react';
 import { ArrowUp, ShieldAlert } from 'lucide-react';
 import { ABOUT_DATA } from '../data/aboutData';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onNavigate?: (page: 'about' | 'astrologers', sectionId?: string) => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { contact } = ABOUT_DATA;
 
   const scrollToTop = () => {
@@ -41,29 +45,58 @@ export const Footer: React.FC = () => {
             </div>
             <ul className="space-y-1.5 text-xs text-slate-400">
               <li>
-                <a href="#about" className="hover:text-white transition-colors">
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.('about', 'about')}
+                  className="hover:text-white transition-colors cursor-pointer text-left"
+                >
                   About & Background
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#journey" className="hover:text-white transition-colors">
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.('astrologers')}
+                  className="hover:text-amber-300 text-amber-200 font-medium transition-colors cursor-pointer text-left"
+                >
+                  Our Trained Astrologers
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.('about', 'journey')}
+                  className="hover:text-white transition-colors cursor-pointer text-left"
+                >
                   Spiritual Journey
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#expertise" className="hover:text-white transition-colors">
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.('about', 'expertise')}
+                  className="hover:text-white transition-colors cursor-pointer text-left"
+                >
                   Vedic & Astro-Vastu Expertise
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#stories" className="hover:text-white transition-colors">
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.('about', 'stories')}
+                  className="hover:text-white transition-colors cursor-pointer text-left"
+                >
                   Client Case Stories
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#faqs" className="hover:text-white transition-colors">
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.('about', 'faqs')}
+                  className="hover:text-white transition-colors cursor-pointer text-left"
+                >
                   Frequently Asked Questions
-                </a>
+                </button>
               </li>
             </ul>
           </div>

@@ -1,32 +1,48 @@
-import React, { useState } from 'react';
-import { X, CheckCircle2, MessageCircle, Calendar, Clock, MapPin, Sparkles, Send } from 'lucide-react';
-import { ABOUT_DATA } from '../data/aboutData';
+import React, { useState, useEffect } from 'react';
+import { X, CheckCircle2, MessageCircle, Calendar, Sparkles, Send } from 'lucide-react';
+import { ASTROLOGERS_LIST, CONSULTATION_PACKAGES } from '../data/astrologersData';
 
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultTopic?: string;
+  selectedAstrologer?: string;
+  selectedFee?: string;
 }
 
 export const BookingModal: React.FC<BookingModalProps> = ({
   isOpen,
   onClose,
   defaultTopic = 'Career & D10 Dashamsha',
+  selectedAstrologer = '',
+  selectedFee = '',
 }) => {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
+    astrologer: selectedAstrologer || 'Acharya Ganesh Team (Best Match)',
+    sessionPackage: selectedFee || '30-Minute Session — ₹2,500 + GST',
     topic: defaultTopic,
     dob: '',
     tob: '',
     pob: '',
-    mode: 'Online (Video/Phone)',
+    mode: 'Video Call',
     question: '',
   });
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setFormData((prev) => ({
+        ...prev,
+        astrologer: selectedAstrologer || prev.astrologer || 'Acharya Ganesh Team (Best Match)',
+        sessionPackage: selectedFee || prev.sessionPackage || '30-Minute Session — ₹2,500 + GST',
+      }));
+    }
+  }, [isOpen, selectedAstrologer, selectedFee]);
 
   if (!isOpen) return null;
 
@@ -41,7 +57,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   const handleWhatsAppRedirect = () => {
     const text = encodeURIComponent(
-      `Namaste Acharya Ganesh Ji,\nI would like to book a 1-on-1 consultation for ${formData.topic}.\nName: ${formData.name || 'Seeker'}\nPhone: ${formData.phone || ''}\nDOB: ${formData.dob || 'To provide'}\nQuery: ${formData.question || 'Career/Life guidance'}`
+      `Namaste Acharya Ganesh Team,\nI would like to book a 1-on-1 consultation.\nPreferred Astrologer: ${formData.astrologer}\nPackage: ${formData.sessionPackage}\nMode: ${formData.mode}\nFocus: ${formData.topic}\nName: ${formData.name || 'Seeker'}\nPhone: ${formData.phone || ''}\nDOB: ${formData.dob || 'To provide'}\nQuery: ${formData.question || 'Career/Life guidance'}`
     );
     window.open(`https://wa.me/917300004325?text=${text}`, '_blank');
   };
@@ -87,10 +103,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 Consultation Request Received
               </h4>
               <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Thank you, <span className="font-semibold text-slate-900">{formData.name}</span>. Our desk has logged your birth details for <span className="font-medium text-amber-900">{formData.topic}</span>.
+                Thank you, <span className="font-semibold text-slate-900">{formData.name}</span>. Our desk has logged your consultation request with{' '}
+                <span className="font-medium text-amber-900">{formData.astrologer}</span> for{' '}
+                <span className="font-medium text-amber-900">{formData.topic}</span>.
               </p>
               <div className="mt-4 inline-block bg-[#F5EDE0] border border-[#E7D6C0] px-4 py-2 rounded-md text-xs text-amber-950 font-medium">
-                ⏱ Callback Guarantee: Usually within 1 hour · Slots available 7 days a week
+                Callback Guarantee: Usually within 1 hour · Slots available 7 days a week
               </div>
             </div>
 
@@ -152,6 +170,51 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  Preferred Astrologer *
+                </label>
+                <select
+                  value={formData.astrologer}
+                  onChange={(e) => setFormData({ ...formData, astrologer: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D9CDBA] bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-700/40 focus:border-amber-700"
+                >
+                  <option value="Acharya Ganesh Team (Best Match)">
+                    Let Calling Team Recommend Best Match
+                  </option>
+                  {ASTROLOGERS_LIST.map((astro) => (
+                    <option key={astro.id} value={astro.name}>
+                      {astro.name} ({astro.role})
+                    </option>
+                  ))}
+                  <option value="Hanish Bagga (Founder & Lead Astrologer)">
+                    Hanish Bagga (Founder & Lead Astrologer)
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  Session Package *
+                </label>
+                <select
+                  value={formData.sessionPackage}
+                  onChange={(e) => setFormData({ ...formData, sessionPackage: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D9CDBA] bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-700/40 focus:border-amber-700"
+                >
+                  {CONSULTATION_PACKAGES.map((pkg) => (
+                    <option key={pkg.id} value={`${pkg.title} — ${pkg.price} ${pkg.gstNote}`}>
+                      {pkg.title} — {pkg.price} {pkg.gstNote}
+                    </option>
+                  ))}
+                  <option value="Hanish Bagga Priority Session">
+                    Hanish Bagga Priority Session (Team Confirmed Fee)
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                   Consultation Focus *
                 </label>
                 <select
@@ -170,15 +233,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                  Preferred Mode *
+                  Consultation Mode *
                 </label>
                 <select
                   value={formData.mode}
                   onChange={(e) => setFormData({ ...formData, mode: e.target.value })}
                   className="w-full px-3.5 py-2.5 rounded-md border border-[#D9CDBA] bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-700/40 focus:border-amber-700"
                 >
-                  <option value="Online (Video/Phone)">Online (Video / Phone Call - Global)</option>
-                  <option value="In-Person (Indirapuram Office)">In-Person (Office in Indirapuram, Ghaziabad)</option>
+                  <option value="Video Call">Video Call (Online Worldwide)</option>
+                  <option value="Phone Call">Phone Call</option>
+                  <option value="Office (Indirapuram)">Office (Indirapuram, Ghaziabad)</option>
                 </select>
               </div>
             </div>
